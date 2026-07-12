@@ -2,7 +2,7 @@
 
 Um gerenciador de encomendas de arte (Commissions) e calculadora de orçamentos integrada. O sistema foi projetado para otimizar o fluxo de trabalho de ilustradores e artistas digitais, eliminando planilhas complexas e automatizando a precificação com base em variáveis dinâmicas.
 
-🔗 **Acesse a aplicação rodando ao vivo aqui:** [https://seu-projeto.vercel.app](https://seu-projeto.vercel.app) *(Substitua por seu link real da Vercel)*
+🔗 **Acesse a aplicação rodando ao vivo aqui:** https://commission-hub-beta.vercel.app
 
 ## Tecnologias Utilizadas & Arquitetura
 
