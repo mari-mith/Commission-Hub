@@ -10,8 +10,6 @@ const PRECOS_BASE = {
 
 const PRECOS_EXTRAS = { cenario: 60, personagemExtra: 0.70 };
 
-const PLATFORM_COLORS = { twitter: '#1DA1F2', instagram: '#E1306C', email: '#FF9800' };
-
 export default function App() {
   const { commissions, searchTerm, setSearchTerm, addCommission, editCommission, updateCommissionStatus, deleteCommission } = useCommissionStore();
   const [isOpen, setIsOpen] = useState(false);
@@ -86,12 +84,12 @@ export default function App() {
               <input type="text" placeholder="Título do Projeto" required value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="brutal-input" />
               <input type="text" placeholder="Nome / @ do Cliente" required value={formData.client} onChange={e => setFormData({...formData, client: e.target.value})} className="brutal-input" />
               
-              <label style={{ display: 'block', fontWeight: 'bold', fontSize: '0.85rem' }}>PLATAFORMA:</label>
+              <label className="form-label">PLATAFORMA:</label>
               <select value={formData.platform} onChange={e => setFormData({...formData, platform: e.target.value})} className="brutal-input">
                 <option value="twitter">Twitter</option><option value="instagram">Instagram</option><option value="email">Email</option>
               </select>
 
-              <label style={{ display: 'block', fontWeight: 'bold', fontSize: '0.85rem' }}>DATA LIMITE:</label>
+              <label className="form-label">DATA LIMITE:</label>
               <input type="date" required value={formData.deadline} onChange={e => setFormData({...formData, deadline: e.target.value})} className="brutal-input" />
               
               <select value={formData.type} onChange={e => setFormData({...formData, type: e.target.value})} className="brutal-input">
@@ -102,7 +100,7 @@ export default function App() {
               </select>
               
               <label className="checkbox-container"><input type="checkbox" checked={formData.comCenario} onChange={e => setFormData({...formData, comCenario: e.target.checked})} /> Fundo / Cenário (+R$ 60)</label>
-              <label className="checkbox-container" style={{ color: '#b91c1c' }}><input type="checkbox" checked={formData.animado} onChange={e => setFormData({...formData, animado: e.target.checked})} /> Animação</label>
+              <label className="checkbox-container checkbox-animated"><input type="checkbox" checked={formData.animado} onChange={e => setFormData({...formData, animado: e.target.checked})} /> Animação</label>
               <div className="total-box">VALOR TOTAL: R$ {precoCalculado}</div>
               <textarea placeholder="Notas..." value={formData.notes} onChange={e => setFormData({...formData, notes: e.target.value})} className="brutal-input"></textarea>
               <div className="form-actions"><button type="submit" className="brutal-btn btn-success">CONFIRMAR</button><button type="button" onClick={() => setIsOpen(false)} className="brutal-btn btn-danger">VOLTAR</button></div>
@@ -117,30 +115,27 @@ export default function App() {
             <h2 className="column-title">{value}</h2>
             <div className="card-list">
               {filtered.filter(c => c.status === value).map(c => (
-                <div key={c.id} className="brutal-card" style={{ borderTop: `8px solid ${PLATFORM_COLORS[c.platform] || '#000'}` }}>
+                <div key={c.id} className={`brutal-card card-${c.platform}`}>
                   <h3>{c.title}</h3>
                   <p><strong>Cliente:</strong> {c.client}</p>
                   <p><strong>Valor:</strong> R$ {c.price}</p>
                   <p><strong>Prazo:</strong> {c.deadline}</p>
                   
                   {c.platform && (
-                      <div 
-                        className="platform-badge" 
-                        style={{ backgroundColor: PLATFORM_COLORS[c.platform] }}
-                      >
+                      <div className={`platform-badge badge-${c.platform}`}>
                         <span>{c.platform}</span>
                       </div>
                     )}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
+                  <div className="type-badge-container">
                     {c.type && <span className="badge">{c.type}</span>}
                   </div>
                   
                   {c.notes && <p className="notes">{c.notes}</p>}
-                  <div className="card-actions" style={{ flexWrap: 'wrap' }}>
+                  <div className="card-actions">
                     {value !== COLUMNS.CONCLUIDO && (
                       <button onClick={() => updateCommissionStatus(c.id, Object.values(COLUMNS)[Object.values(COLUMNS).indexOf(value) + 1])} className="brutal-btn btn-small">➔ Próxima Etapa</button>
                     )}
-                    <button onClick={() => handleOpenEdit(c)} className="brutal-btn btn-small" style={{ backgroundColor: '#fef08a' }}>Ajustar</button>
+                    <button onClick={() => handleOpenEdit(c)} className="brutal-btn btn-small btn-edit">Ajustar</button>
                     <button onClick={() => deleteCommission(c.id)} className="brutal-btn btn-danger btn-small">Deletar</button>
                   </div>
                 </div>

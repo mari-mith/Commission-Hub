@@ -6,6 +6,7 @@
   --accent-color: #ffde4d;
   --success-color: #4ade80;
   --danger-color: #f87171;
+  --edit-color: #fef08a;
   --shadow: 4px 4px 0px 0px #000000;
   --shadow-small: 2px 2px 0px 0px #000000;
 }
@@ -70,6 +71,7 @@ body {
 
 .btn-success { background: var(--success-color); }
 .btn-danger { background: var(--danger-color); }
+.btn-edit { background: var(--edit-color); }
 .btn-small { padding: 5px 10px; font-size: 0.8rem; }
 
 .brutal-grid {
@@ -100,6 +102,10 @@ body {
   box-shadow: var(--shadow-small);
 }
 
+.card-twitter { border-top: 8px solid #1DA1F2; }
+.card-instagram { border-top: 8px solid #E1306C; }
+.card-email { border-top: 8px solid #FF9800; }
+
 .badge {
   display: inline-block;
   background: #e2e8f0;
@@ -122,6 +128,7 @@ body {
   display: flex;
   gap: 5px;
   margin-top: 15px;
+  flex-wrap: wrap;
 }
 
 .modal-overlay {
@@ -140,10 +147,18 @@ body {
   box-shadow: var(--shadow);
 }
 
+.form-label {
+  display: block;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.checkbox-animated { color: #b91c1c; }
+
 .platform-badge {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
   padding: 6px 10px;
   border: 2px solid #000;
   font-size: 0.7rem;
@@ -151,14 +166,20 @@ body {
   text-transform: uppercase;
   color: #fff;
   margin-bottom: 8px;
-  width: 16%;
+  width: fit-content;
 }
 
-.type-badge {
-  display: inline-block;
-  padding: 4px 8px;
-  border: 2px solid #000;
+.badge-twitter { background-color: #1DA1F2; }
+.badge-instagram { background-color: #E1306C; }
+.badge-email { background-color: #FF9800; }
+
+.total-box {
+  margin: 10px 0;
   font-weight: bold;
-  font-size: 0.8rem;
-  background-color: #fff;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
 }
