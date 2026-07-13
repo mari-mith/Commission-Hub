@@ -139,3 +139,26 @@ body {
   width: 90%; max-width: 450px;
   box-shadow: var(--shadow);
 }
+
+.platform-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 2px solid #000;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 8px;
+  width: 16%;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 2px solid #000;
+  font-weight: bold;
+  font-size: 0.8rem;
+  background-color: #fff;
+}
