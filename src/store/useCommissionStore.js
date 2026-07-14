@@ -1,10 +1,10 @@
 import { create } from 'zustand';
 
 export const COLUMNS = {
-  FILA: 'Fila de Espera',
-  PRODUZINDO: 'Em Andamento',
-  FEEDBACK: 'Alterações / Feedback',
-  CONCLUIDO: 'Entregue'
+  FILA: 'Waitlist',
+  PRODUZINDO: 'Queue',
+  FEEDBACK: 'In-Progress',
+  CONCLUIDO: 'Done'
 };
 
 export const useCommissionStore = create((set) => ({

@@ -69,41 +69,41 @@ export default function App() {
   return (
     <div className="app-container">
       <header className="brutal-header">
-        <h1>MITHSD // COMMISSION CONTROL</h1>
+        <h1>MITHSD | COMMISSION CONTROL</h1>
         <div className="controls">
-          <input type="text" placeholder="Filtrar encomendas..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="brutal-input" />
-          <button onClick={handleOpenNew} className="brutal-btn btn-success">+ ADICIONAR TRABALHO</button>
+          <input type="text" placeholder="Filter Commissions..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="brutal-input" />
+          <button onClick={handleOpenNew} className="brutal-btn btn-success">+ ADD CARD</button>
         </div>
       </header>
 
       {isOpen && (
         <div className="modal-overlay">
           <div className="brutal-modal">
-            <h2>{editingId ? 'EDITAR DETALHES' : 'NOVA ENCOMENDA'}</h2>
+            <h2>{editingId ? 'EDIT INFORMATION' : 'NOVA ENCOMENDA'}</h2>
             <form onSubmit={handleSubmit}>
-              <input type="text" placeholder="Título do Projeto" required value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="brutal-input" />
-              <input type="text" placeholder="Nome / @ do Cliente" required value={formData.client} onChange={e => setFormData({...formData, client: e.target.value})} className="brutal-input" />
+              <input type="text" placeholder="Title" required value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="brutal-input" />
+              <input type="text" placeholder="Client's name or @" required value={formData.client} onChange={e => setFormData({...formData, client: e.target.value})} className="brutal-input" />
               
-              <label className="form-label">PLATAFORMA:</label>
+              <label className="form-label">PLATFORM:</label>
               <select value={formData.platform} onChange={e => setFormData({...formData, platform: e.target.value})} className="brutal-input">
                 <option value="twitter">Twitter</option><option value="instagram">Instagram</option><option value="email">Email</option>
               </select>
 
-              <label className="form-label">DATA LIMITE:</label>
+              <label className="form-label">DEADLINE:</label>
               <input type="date" required value={formData.deadline} onChange={e => setFormData({...formData, deadline: e.target.value})} className="brutal-input" />
               
               <select value={formData.type} onChange={e => setFormData({...formData, type: e.target.value})} className="brutal-input">
                 {Object.entries(PRECOS_BASE).map(([chave, item]) => <option key={chave} value={chave}>{item.nome} (R$ {item.valor})</option>)}
               </select>
               <select value={formData.personagens} onChange={e => setFormData({...formData, personagens: parseInt(e.target.value)})} className="brutal-input">
-                {[1,2,3,4,5].map(n => <option key={n} value={n}>{n} Personagem(ns)</option>)}
+                {[1,2,3,4,5].map(n => <option key={n} value={n}>{n} Character(s)</option>)}
               </select>
               
-              <label className="checkbox-container"><input type="checkbox" checked={formData.comCenario} onChange={e => setFormData({...formData, comCenario: e.target.checked})} /> Fundo / Cenário (+R$ 60)</label>
-              <label className="checkbox-container checkbox-animated"><input type="checkbox" checked={formData.animado} onChange={e => setFormData({...formData, animado: e.target.checked})} /> Animação</label>
-              <div className="total-box">VALOR TOTAL: R$ {precoCalculado}</div>
-              <textarea placeholder="Notas..." value={formData.notes} onChange={e => setFormData({...formData, notes: e.target.value})} className="brutal-input"></textarea>
-              <div className="form-actions"><button type="submit" className="brutal-btn btn-success">CONFIRMAR</button><button type="button" onClick={() => setIsOpen(false)} className="brutal-btn btn-danger">VOLTAR</button></div>
+              <label className="checkbox-container"><input type="checkbox" checked={formData.comCenario} onChange={e => setFormData({...formData, comCenario: e.target.checked})} /> Background (+R$ 100)</label>
+              <label className="checkbox-container checkbox-animated"><input type="checkbox" checked={formData.animado} onChange={e => setFormData({...formData, animado: e.target.checked})} /> Rigged</label>
+              <div className="total-box">TOTAL: R$ {precoCalculado}</div>
+              <textarea placeholder="Notes..." value={formData.notes} onChange={e => setFormData({...formData, notes: e.target.value})} className="brutal-input"></textarea>
+              <div className="form-actions"><button type="submit" className="brutal-btn btn-success">SAVE</button><button type="button" onClick={() => setIsOpen(false)} className="brutal-btn btn-danger">CANCEL</button></div>
             </form>
           </div>
         </div>
